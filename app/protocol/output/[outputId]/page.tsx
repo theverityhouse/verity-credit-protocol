@@ -1,0 +1,5 @@
+import { notFound } from "next/navigation";
+import { Shell } from "@/components/Shell";
+import { CreditSnapshot, DocumentActions, MechanismMap, PersonalProtocol, ReadinessTimeline } from "@/components/DocumentViews";
+const views={"credit-snapshot":{act:"Act I · See Clearly",title:"Credit Snapshot",View:CreditSnapshot},"mechanism-map":{act:"Act II · Understand the System",title:"How Credit Works",View:MechanismMap},"personal-protocol":{act:"Act III · Build Your Protocol",title:"Your Credit Plan",View:PersonalProtocol},"readiness-timeline":{act:"Act IV · Carry It Forward",title:"Goal Check-In",View:ReadinessTimeline}};
+export default async function Page({params}:{params:Promise<{outputId:string}>}){const {outputId}=await params;const item=views[outputId as keyof typeof views];if(!item)return notFound();const V=item.View;return <Shell><p className="eyebrow">{item.act}</p><h1 className="display">{item.title}</h1><p className="lede">This view is assembled from the work recorded in its Experiences.</p><V/><DocumentActions/></Shell>}
